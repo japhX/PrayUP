@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feed – Watch &amp; Pray</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#5d5a54;--line:#e4e1da;--gold:#e9b824;--gold-ink:#8a6508;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0c0c;--ink:#f4f2ec;--mute:#a9a59b;--line:#2b2a27;--gold:#f2c230;--gold-ink:#f2c230;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0c0c;--ink:#f4f2ec;--mute:#a9a59b;--line:#2b2a27;--gold:#f2c230;--gold-ink:#f2c230;color-scheme:dark}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body.lock{overflow:hidden}
+header{display:flex;justify-content:center;padding:22px 24px}
+.mark{height:44px;width:22px;display:block;color:var(--ink);shape-rendering:crispEdges}
+.pin .av{background:var(--gold);color:#111}
+.edit{display:inline-block;margin-top:8px;color:var(--ink);font-size:.85rem;text-decoration:none;border-bottom:1px solid var(--gold)}
+.edit:hover{border-bottom-width:2px}
+main{max-width:600px;margin:0 auto}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mute);font:500 .78rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:16px 4px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
+.post{display:flex;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:500 1.05rem Inter,sans-serif;background:var(--ink);color:var(--bg)}
+.av.g{background:var(--gold);color:#111}
+.body{flex:1;min-width:0}
+.meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:.9rem;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:500}
+.badge{display:inline-block;margin-top:6px;font:500 .64rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 9px;border-radius:999px}
+.badge.g{background:var(--gold);border-color:var(--gold);color:#111}
+.about{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;line-height:1.2;margin:8px 0 2px}
+.msg{margin:0;overflow-wrap:anywhere}
+.hand{margin-top:10px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 .9rem Inter,sans-serif;padding:6px 14px;border-radius:999px;cursor:pointer}
+.hand:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.hand.on{background:var(--gold);border-color:var(--gold);color:#111}
+.hand .e{font-size:1.15rem;line-height:1}
+.empty{text-align:center;color:var(--mute);padding:56px 20px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;font-style:italic}
+.plus{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font:300 2rem/1 "Cormorant Garamond",Georgia,serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+footer{text-align:center;color:var(--mute);font-size:.78rem;padding:28px 24px 110px}
+#pray{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 28px calc(32px + env(safe-area-inset-bottom,0px))}
+#pray.show{display:flex}
+#pray .rule{width:56px;height:2px;background:var(--gold);border:0;margin:0 0 32px}
+#verse{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.35;max-width:22em;margin:0}
+#ref{margin-top:22px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+#fin{margin-top:48px;display:inline-flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font:500 .8rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:15px 30px;cursor:pointer}
+#fin span{color:var(--gold)}
+#fin:hover{background:var(--gold);border-color:var(--gold);color:#111}#fin:hover span{color:#111}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script src="/reminders.js"></script>
+</head>
+<body>
+<header>
+  <a href="/" aria-label="Watch and Pray home">
+    <svg class="mark" width="22" height="44" viewBox="0 0 22 44" fill="currentColor" role="img" aria-label="Watch and Pray mark">
+      <rect x="0" y="6" width="2" height="16"/><rect x="5" y="3" width="2" height="25"/><rect x="10" y="0" width="2" height="44"/><rect x="15" y="3" width="2" height="25"/><rect x="20" y="6" width="2" height="16"/>
+    </svg>
+  </a>
+</header>
+
+<main>
+  <div id="next"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="feed"></div>
+</main>
+<footer>Sample posts for design preview.</footer>
+<a class="plus" href="/connect" aria-label="Post a request or testimony">+</a>
+
+<div id="pray" role="dialog" aria-label="Prayer">
+  <hr class="rule">
+  <p id="verse"></p>
+  <div id="ref"></div>
+  <button id="fin" type="button">Finish prayer <span>→</span></button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const START='/start';
+const M=60000,H=60*M,D=24*H,now=Date.now();
+const POSTS=[
+ {id:1,type:'request',name:'Grace',place:'Nairobi, Kenya',ago:12*M,about:'My mother',msg:'She has never stepped into a church. Please pray that God softens her heart this month.',n:14},
+ {id:2,type:'testimony',name:'Daniel',place:'Kampala, Uganda',ago:1*H,about:'My brother',msg:'After eight years of prayer, my brother gave his life to Christ on Sunday. He was baptised this morning.',n:63},
+ {id:3,type:'request',name:'Priya',place:'Mumbai, India',ago:2*H,about:'My colleagues',msg:'Pray that I would have courage to share the gospel at work, and that hearts would be open.',n:9},
+ {id:4,type:'answered',name:'Samuel',place:'Lagos, Nigeria',ago:5*H,about:'My neighbour Tunde',msg:'Update: Tunde came to our fellowship last night and asked how to follow Jesus.',n:41},
+ {id:5,type:'request',name:'Ana',place:'Manila, Philippines',ago:7*H,about:'My father',msg:'He is unwell and far from God. Please pray for his salvation and for peace in our home.',n:22},
+ {id:6,type:'testimony',name:'Mercy',place:'Mombasa, Kenya',ago:1*D,about:'Our street',msg:'Twelve of us prayed on our street every morning for a year. This week three families came to church.',n:87},
+ {id:7,type:'request',name:'Joseph',place:'Nairobi, Kenya',ago:1*D+3*H,about:'The Borana people',msg:'Pray that the Borana would hear the gospel in their own language and that workers would be sent.',n:31},
+ {id:8,type:'request',name:'Hannah',place:'Nairobi, Kenya',ago:2*D,about:'My roommate',msg:'She says she does not believe in God, but she has started asking questions. Pray for wisdom for me.',n:3}
+].map(p=>Object.assign(p,{ts:now-p.ago}));
+const V_REQ=[['Pray ye therefore the Lord of the harvest, that he will send forth labourers into his harvest.','Matthew 9:38'],['Who will have all men to be saved, and to come unto the knowledge of the truth.','1 Timothy 2:4'],['Brethren, my heart’s desire and prayer to God for Israel is, that they might be saved.','Romans 10:1'],['For the Son of man is come to seek and to save that which was lost.','Luke 19:10']];
+const V_TES=[['The LORD hath done great things for us; whereof we are glad.','Psalm 126:3'],['Likewise, I say unto you, there is joy in the presence of the angels of God over one sinner that repenteth.','Luke 15:10']];
+let tab='latest',cur=null,pushed=false;const prayed=new Set();
+
+function ago(ts){const m=Math.floor((Date.now()-ts)/M);if(m<1)return'now';if(m<60)return m+'m';const h=Math.floor(m/60);if(h<24)return h+'h';return Math.floor(h/24)+'d'}
+function fmt(d){return d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+
+function plan(){
+  try{const p=JSON.parse(localStorage.getItem('wp_plan')||'null');
+    if(p&&Array.isArray(p.slots)&&p.slots.length&&p.slots.every(s=>/^\d\d:\d\d$/.test(s.time)&&Array.isArray(s.days)&&s.days.length))return{who:(p.who||[]).map(String),slots:p.slots}}catch(e){}
+  return{who:['India','My mom'],slots:[{time:'21:00',dur:15,days:[0,1,2,3,4,5,6]}]}}
+function nextSlot(p){const n=new Date();let best=null;
+  p.slots.forEach(s=>{const [h,m]=s.time.split(':').map(Number);for(let o=0;o<8;o++){const c=new Date(n.getFullYear(),n.getMonth(),n.getDate()+o,h,m,0);if(c>n&&s.days.includes(c.getDay())){if(!best||c<best.at)best={at:c,s};break}}});return best}
+function renderNext(){
+  const box=$('#next');box.replaceChildren();const p=plan(),b=nextSlot(p);
+  const r=el('article','post pin'),av=el('div','av'),body=el('div','body'),m=el('div','meta');
+  av.innerHTML='<svg width="13" height="22" viewBox="0 0 13 22" fill="currentColor" aria-hidden="true"><rect x="0" y="3" width="1" height="8"/><rect x="3" y="1" width="1" height="13"/><rect x="6" y="0" width="1" height="22"/><rect x="9" y="1" width="1" height="13"/><rect x="12" y="3" width="1" height="8"/></svg>';
+  if(!b){m.append(el('b','','Your prayer time'));body.append(m,el('div','about','No time set'));const a=el('a','edit','Set your prayer time');a.href=START;body.append(a)}
+  else{
+    const diff=Math.round((b.at-new Date())/M),t0=new Date(),days=Math.round((new Date(b.at.getFullYear(),b.at.getMonth(),b.at.getDate())-new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()))/D);
+    const dl=days===0?'Today':days===1?'Tomorrow':b.at.toLocaleDateString([], {weekday:'long'});
+    const left=diff<60?'in '+diff+' min':'in '+Math.floor(diff/60)+' h '+(diff%60)+' min';
+    m.append(el('b','','Your next prayer'),el('span','','· '+left));
+    body.append(m,el('div','about',fmt(b.at)),el('p','msg',dl+' · '+(b.s.dur||15)+' min'+(p.who.length?' · '+p.who.slice(0,4).join(', '):'')));
+    const a=el('a','edit','Edit schedule');a.href=START;body.append(a)}
+  r.append(av,body);box.append(r)}
+
+function render(){
+  const tabs=$('#tabs');tabs.replaceChildren();
+  [['latest','Latest'],['needs','Needs prayer'],['testimony','Testimonies']].forEach(([k,l])=>{const b=el('button',tab===k?'on':'',l);b.type='button';b.onclick=()=>{tab=k;render()};tabs.append(b)});
+  const cnt=p=>p.n+(prayed.has(p.id)?1:0);
+  let list=POSTS.slice();
+  if(tab==='needs')list=list.filter(p=>p.type==='request').sort((a,b)=>cnt(a)-cnt(b)||b.ts-a.ts);
+  else if(tab==='testimony')list=list.filter(p=>p.type!=='request').sort((a,b)=>b.ts-a.ts);
+  else list.sort((a,b)=>b.ts-a.ts);
+  const box=$('#feed');box.replaceChildren();
+  if(!list.length)box.append(el('div','empty','Nothing here yet.'));
+  list.forEach(p=>{
+    const r=el('article','post');
+    r.append(el('div','av'+(p.name.charCodeAt(0)%2?' g':''),p.name[0]));
+    const b=el('div','body'),m=el('div','meta');
+    m.append(el('b','',p.name),el('span','',p.place),el('span','','· '+ago(p.ts)));
+    b.append(m,el('span','badge'+(p.type!=='request'?' g':''),p.type==='request'?'Pray for salvation':p.type==='answered'?'Answered':'Testimony'),el('div','about',p.about),el('p','msg',p.msg));
+    const h=el('button','hand'+(prayed.has(p.id)?' on':''));h.type='button';h.setAttribute('aria-label','Pray for this');
+    h.append(el('span','e','🙏'),el('span','',String(cnt(p))));h.onclick=()=>openPray(p);
+    b.append(h);r.append(b);box.append(r)})}
+
+function openPray(p){
+  cur=p;const set=p.type==='request'?V_REQ:V_TES,v=set[p.id%set.length];
+  $('#verse').textContent='“'+v[0]+'”';$('#ref').textContent=v[1];
+  pushed=true;location.hash='prayer'}
+function route(){
+  const on=location.hash==='#prayer'&&cur;
+  $('#pray').classList.toggle('show',!!on);document.body.classList.toggle('lock',!!on);
+  if(!on&&location.hash==='#prayer'){history.replaceState(null,'',location.pathname+location.search)}
+  if(!on)render()}
+$('#fin').onclick=()=>{
+  if(cur)prayed.add(cur.id);
+  if(pushed){pushed=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);route()}};
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pray').classList.contains('show'))$('#fin').click()});
+renderNext();render();route();setInterval(renderNext,M);
+</script>
+</body>
+</html>
