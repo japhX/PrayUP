@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect through prayer – Watch &amp; Pray</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#5d5a54;--line:#e4e1da;--gold:#e9b824;--gold-ink:#8a6508;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0c0c;--ink:#f4f2ec;--mute:#a9a59b;--line:#2b2a27;--gold:#f2c230;--gold-ink:#f2c230;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c0c0c;--ink:#f4f2ec;--mute:#a9a59b;--line:#2b2a27;--gold:#f2c230;--gold-ink:#f2c230;color-scheme:dark}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;justify-content:center;padding:28px 24px 0}
+.mark{height:44px;width:22px;display:block;color:var(--ink);shape-rendering:crispEdges}
+.top{max-width:660px;margin:0 auto;padding:0 24px;text-align:center}
+.rule{width:56px;height:2px;background:var(--gold);margin:clamp(40px,8vh,80px) auto 26px;border:0}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+.tag{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.2rem,3.4vw,1.6rem);margin:16px 0 0;color:var(--mute)}
+.tag em{font-style:normal;color:var(--gold-ink)}
+.band{background:var(--gold);color:#111;padding:clamp(40px,7vh,64px) 24px;margin-top:clamp(40px,7vh,72px)}
+.in{max-width:660px;margin:0 auto}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{border:1px solid #111;background:transparent;color:#111;font:500 .75rem Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:11px 18px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+.band label{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin:22px 0 0}
+.band input,.band textarea{width:100%;border:0;border-bottom:1px solid #111;background:transparent;color:#111;font:400 1.05rem Inter,sans-serif;padding:8px 0;outline:0;border-radius:0}
+.band textarea{min-height:96px;resize:vertical}
+.band input::placeholder,.band textarea::placeholder{color:#5a4a14}
+.band input:focus,.band textarea:focus{border-bottom-width:2px}
+.row{display:flex;gap:18px}.row>div{flex:1;min-width:0}
+@media(max-width:520px){.row{flex-direction:column;gap:0}}
+.post{margin-top:28px;display:inline-flex;gap:12px;align-items:center;background:#111;color:#fff;border:1px solid #111;font:500 .8rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:15px 30px;cursor:pointer}
+.post span{color:var(--gold)}
+.post:hover{background:#fff;border-color:#fff;color:#111}.post:hover span{color:#111}
+.note{margin:14px 0 0;font-size:.85rem;min-height:1.4em}
+main{max-width:660px;margin:0 auto;padding:36px 24px 20px}
+#demo{border:1px dashed var(--gold-ink);padding:10px 14px;font-size:.88rem;color:var(--mute);margin-bottom:20px}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:transparent;color:var(--mute);font:500 .78rem Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:12px 0;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
+.card{border:1px solid var(--line);padding:20px;margin-top:16px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.badge{font:500 .68rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);padding:3px 10px;border-radius:999px}
+.badge.g{background:var(--gold);border-color:var(--gold);color:#111}
+.when{font-size:.8rem;color:var(--mute)}
+.about{font-size:1.7rem;margin:14px 0 6px}
+.msg{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.by{font-size:.85rem;color:var(--mute);margin:10px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts button{border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 .72rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;cursor:pointer}
+.acts button:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.acts button.on{background:var(--gold);border-color:var(--gold);color:#111}
+.empty{text-align:center;color:var(--mute);padding:48px 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;font-style:italic}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:28px 24px 48px}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script src="/reminders.js"></script>
+</head>
+<body>
+<header>
+  <a href="/" aria-label="Watch and Pray home">
+    <svg class="mark" width="22" height="44" viewBox="0 0 22 44" fill="currentColor" role="img" aria-label="Watch and Pray mark">
+      <rect x="0" y="6" width="2" height="16"/><rect x="5" y="3" width="2" height="25"/><rect x="10" y="0" width="2" height="44"/><rect x="15" y="3" width="2" height="25"/><rect x="20" y="6" width="2" height="16"/>
+    </svg>
+  </a>
+</header>
+
+<div class="top">
+  <hr class="rule">
+  <h1>Connect through prayer.</h1>
+  <p class="tag">Post <em>&amp;</em> pray for salvation.</p>
+</div>
+
+<section class="band"><div class="in">
+  <div class="seg" role="group" aria-label="Type of post">
+    <button type="button" id="tReq" aria-pressed="true">Pray for salvation</button>
+    <button type="button" id="tTes" aria-pressed="false">Share a testimony</button>
+  </div>
+  <label for="about" id="aboutL">Who should we pray for?</label>
+  <input id="about" maxlength="80" placeholder="My mom, a friend, a people group">
+  <label for="msg" id="msgL">What would you like us to pray?</label>
+  <textarea id="msg" maxlength="500"></textarea>
+  <div class="row">
+    <div><label for="place">Where are you?</label><input id="place" maxlength="80" placeholder="City, Country"></div>
+    <div><label for="name">First name (optional)</label><input id="name" maxlength="40"></div>
+  </div>
+  <button class="post" id="post" type="button">Post <span>→</span></button>
+  <p class="note" id="note">Please use first names only.</p>
+</div></section>
+
+<main>
+  <div id="demo" hidden>Preview mode: posts are saved only on this screen.</div>
+  <div class="tabs" id="tabs"></div>
+  <div id="feed"></div>
+</main>
+<footer>© 2026 Watch &amp; Pray</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const S={posts:[],amens:[]};
+let db=null,me='local',tab='latest',type='request';
+
+function ago(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<1)return'just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);if(h<24)return h+' hr ago';return Math.floor(h/24)+' d ago'}
+function setType(t){type=t;$('#tReq').setAttribute('aria-pressed',t==='request');$('#tTes').setAttribute('aria-pressed',t==='testimony');
+  $('#aboutL').textContent=t==='request'?'Who should we pray for?':'Who is this about?';
+  $('#msgL').textContent=t==='request'?'What would you like us to pray?':'What has God done?';
+  $('#msg').placeholder=t==='request'?'Share briefly…':'Tell us the story…'}
+function profile(){try{const p=JSON.parse(localStorage.getItem('wp_profile')||'{}');if(p.name)$('#name').value=p.name;if(p.place)$('#place').value=p.place}catch(e){}}
+function keep(){try{localStorage.setItem('wp_profile',JSON.stringify({name:$('#name').value.trim(),place:$('#place').value.trim()}))}catch(e){}}
+
+async function addPost(d){
+  d.ts=Date.now();d.uid=me;d.answered=false;
+  if(db){await db.collection('posts').add(d)}else{S.posts.unshift(Object.assign({id:'l'+Math.random()},d));render()}}
+async function toggleAmen(id){
+  const k=id+'_'+me,has=S.amens.some(a=>a.id===k);
+  if(db){try{const r=db.collection('amens').doc(k);has?await r.delete():await r.set({post:id,ts:Date.now()})}catch(e){}}
+  else{S.amens=has?S.amens.filter(a=>a.id!==k):[{id:k,post:id,ts:Date.now()},...S.amens];render()}}
+async function markAnswered(p){
+  if(db){try{const d=Object.assign({},p);delete d.id;d.answered=true;await db.collection('posts').doc(p.id).set(d)}catch(e){}}
+  else{p.answered=true;render()}}
+
+function render(){
+  const cnt=id=>S.amens.filter(a=>a.post===id).length;
+  const tabs=$('#tabs');tabs.replaceChildren();
+  [['latest','Latest'],['needs','Needs prayer'],['testimony','Testimonies']].forEach(([k,l])=>{
+    const b=el('button',tab===k?'on':'',l);b.type='button';b.onclick=()=>{tab=k;render()};tabs.append(b)});
+  let list=S.posts.slice();
+  if(tab==='needs')list=list.filter(p=>p.type==='request'&&!p.answered).sort((a,b)=>cnt(a.id)-cnt(b.id)||b.ts-a.ts);
+  else if(tab==='testimony')list=list.filter(p=>p.type==='testimony'||p.answered).sort((a,b)=>b.ts-a.ts);
+  else list.sort((a,b)=>b.ts-a.ts);
+  const box=$('#feed');box.replaceChildren();
+  if(!list.length)box.append(el('div','empty',tab==='needs'?'Every request has been prayed for.':'Nothing here yet. Be the first.'));
+  list.slice(0,100).forEach(p=>{
+    const c=el('article','card'),isT=p.type==='testimony'||p.answered;
+    const h=el('div','head');h.append(el('span','badge'+(isT?' g':''),p.answered?'Answered':p.type==='testimony'?'Testimony':'Pray for salvation'),el('span','when',ago(p.ts)));
+    c.append(h,el('h3','about',p.about),el('p','msg',p.message),el('p','by',(p.name&&p.name.trim()?p.name.trim():'Someone')+' · '+p.place));
+    const n=cnt(p.id),mine=S.amens.some(a=>a.id===p.id+'_'+me),a=el('div','acts');
+    const b=el('button',mine?'on':'',(p.type==='testimony'||p.answered?'Amen':mine?'You prayed':'I prayed')+' · '+n);b.type='button';b.onclick=()=>toggleAmen(p.id);a.append(b);
+    if(p.type==='request'&&!p.answered&&p.uid===me){const x=el('button','','God answered');x.type='button';x.onclick=()=>markAnswered(p);a.append(x)}
+    c.append(a);box.append(c)})}
+
+$('#tReq').onclick=()=>setType('request');$('#tTes').onclick=()=>setType('testimony');
+$('#post').onclick=async()=>{
+  const d={type,about:$('#about').value.trim(),message:$('#msg').value.trim(),place:$('#place').value.trim(),name:$('#name').value.trim()};
+  if(!d.about||!d.message||!d.place){$('#note').textContent='Please fill in who, your message and where you are.';return}
+  $('#note').textContent='';
+  try{await addPost(d);keep();$('#about').value='';$('#msg').value='';tab='latest';$('#note').textContent='Posted. Thank you.';render()}
+  catch(e){$('#note').textContent='Could not post right now. Please try again.'}};
+
+function sub(col,ordered){let q=db.collection(col);if(ordered)q=q.orderBy('ts','desc').limit(300);
+  q.onSnapshot(s=>{S[col]=s.docs.map(d=>Object.assign({id:d.id},d.data()));render()},()=>{})}
+setType('request');profile();render();
+(async()=>{
+  try{if(window.claude){const u=await claude.use('user');if(u)me=String(await u.id());db=await claude.use('db')}}catch(e){db=null}
+  if(db){sub('posts',true);sub('amens',false)}else{$('#demo').hidden=false}
+})();
+</script>
+</body>
+</html>
