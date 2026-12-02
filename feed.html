@@ -59,7 +59,7 @@ footer{text-align:center;color:var(--mute);font-size:.78rem;padding:28px 24px 11
 </head>
 <body>
 <header>
-  <a href="/" aria-label="Watch and Pray home">
+  <a href="index.html" aria-label="Watch and Pray home">
     <svg class="mark" width="22" height="44" viewBox="0 0 22 44" fill="currentColor" role="img" aria-label="Watch and Pray mark">
       <rect x="0" y="6" width="2" height="16"/><rect x="5" y="3" width="2" height="25"/><rect x="10" y="0" width="2" height="44"/><rect x="15" y="3" width="2" height="25"/><rect x="20" y="6" width="2" height="16"/>
     </svg>
@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--mute);font-size:.78rem;padding:28px 24px 11
   <div id="feed"></div>
 </main>
 <footer>Sample posts for design preview.</footer>
-<a class="plus" href="/connect" aria-label="Post a request or testimony">+</a>
+<a class="plus" href="connect.html" aria-label="Post a request or testimony">+</a>
 
 <div id="pray" role="dialog" aria-label="Prayer">
   <hr class="rule">
@@ -84,7 +84,7 @@ footer{text-align:center;color:var(--mute);font-size:.78rem;padding:28px 24px 11
 <script>
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const START='/start';
+const START='start.html';
 const M=60000,H=60*M,D=24*H,now=Date.now();
 const POSTS=[
  {id:1,type:'request',name:'Grace',place:'Nairobi, Kenya',ago:12*M,about:'My mother',msg:'She has never stepped into a church. Please pray that God softens her heart this month.',n:14},
