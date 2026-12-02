@@ -25,6 +25,7 @@ h2{font-size:clamp(1.7rem,5vw,2.4rem)}
 .verse{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(1.1rem,2.6vw,1.4rem);line-height:1.5;color:var(--mute);text-align:center;max-width:32em;margin:24px auto 0}
 .verse .ref{display:block;font-style:normal;font-family:Inter,sans-serif;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-top:12px}
 .step{padding:clamp(40px,7vh,64px) 0 8px}
+.sub{color:var(--mute);margin:10px 0 0}
 .field{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--ink);margin-top:26px}
 .field:focus-within{border-bottom-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
 .field input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:400 1.15rem Inter,sans-serif;padding:12px 0;outline:0}
@@ -45,25 +46,23 @@ h2{font-size:clamp(1.7rem,5vw,2.4rem)}
 .day.on{background:var(--gold);border-color:var(--gold);color:#111}
 .rm{margin-left:auto;border:0;background:transparent;color:var(--mute);font-size:1.4rem;cursor:pointer;line-height:1}
 .rm:hover{color:var(--ink)}
+.remind{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:12px;border:0;background:var(--gold);color:#111;font:500 .9rem Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:16px 20px;cursor:pointer;transition:background .2s,color .2s}
+.remind:hover{background:var(--ink);color:var(--bg)}
+.remind .bell{font-size:1.2rem;line-height:1}
 .addtime{margin-top:14px;border:1px dashed var(--ink);background:transparent;color:var(--ink);font:500 .8rem Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:13px 20px;cursor:pointer;width:100%}
 .addtime:hover{background:var(--gold);border-color:var(--gold);color:#111}
 .btn{display:inline-flex;align-items:center;gap:12px;padding:15px 30px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);text-decoration:none;font:500 .8rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
 .btn span{color:var(--gold)}
 .btn:hover{background:var(--gold);border-color:var(--gold);color:#111}
 .btn:hover span{color:#111}
-.band{background:var(--gold);color:#111;padding:clamp(48px,9vh,88px) 24px}
+.band{background:var(--gold);color:#111;padding:clamp(48px,9vh,88px) 24px;text-align:center}
 .band .in{max-width:660px;margin:0 auto}
-.band h2{font-size:clamp(1.9rem,5vw,3rem);text-align:center}
-.band p{color:#2c2410}
-.band .sum{text-align:center;margin:14px 0 28px}
-.cal{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:1px solid rgba(17,17,17,.25);padding:16px 0}
-.cal b{font-weight:500}
-.cal small{display:block;color:#2c2410}
-.band .btn{background:#111;border-color:#111;color:#fff;padding:11px 20px;font-size:.72rem}
+.band h2{font-size:clamp(1.9rem,5vw,3rem)}
+.band p{color:#2c2410;margin:14px 0 0}
+.band .btn{background:#111;border-color:#111;color:#fff;margin-top:28px}
 .band .btn span{color:var(--gold)}
 .band .btn:hover{background:#fff;border-color:#fff;color:#111}
 .band .btn:hover span{color:#111}
-.feedgo{text-align:center;margin:34px 0 0}
 footer{text-align:center;color:var(--mute);font-size:.8rem;padding:36px 24px 48px}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -98,16 +97,17 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:36px 24px 48p
 
   <section class="step">
     <h2>When will you pray?</h2>
+    <p class="sub">Choose your time, then tap Set prayer to add it to Google Calendar.</p>
     <div id="slots"></div>
     <button class="addtime" id="addTime" type="button">+ Add another time</button>
     <div class="chips" id="presets"></div>
   </section>
 </main>
 
-<section class="band" id="reminders"><div class="in">
-  <h2>Never miss your watch.</h2>
-  <div id="remind"></div>
-  <p class="feedgo"><a class="btn" href="feed.html">Go to the feed <span>→</span></a></p>
+<section class="band"><div class="in">
+  <h2>Your watch is set.</h2>
+  <p>Join others praying right now.</p>
+  <a class="btn" href="feed.html">Go to the feed <span>→</span></a>
 </div></section>
 <footer>© 2026 Watch &amp; Pray</footer>
 
@@ -126,8 +126,7 @@ function load(){try{const p=JSON.parse(localStorage.getItem('wp_plan')||'null');
 function addWho(v){v=(v||'').trim();if(!v||who.length>=20||who.some(x=>x.toLowerCase()===v.toLowerCase()))return;who.push(v);$('#who').value='';$('#who').placeholder='e.g. India';renderWho();save()}
 function renderWho(){
   const t=$('#tags');t.replaceChildren();
-  who.forEach((w,i)=>{const g=el('span','tag');g.append(el('span','',w));const b=el('button','','×');b.type='button';b.setAttribute('aria-label','Remove '+w);b.onclick=()=>{who.splice(i,1);renderWho();renderBand();save()};g.append(b);t.append(g)});
-  renderBand()}
+  who.forEach((w,i)=>{const g=el('span','tag');g.append(el('span','',w));const b=el('button','','×');b.type='button';b.setAttribute('aria-label','Remove '+w);b.onclick=()=>{who.splice(i,1);renderWho();save()};g.append(b);t.append(g)})}
 function renderChips(){
   const c=$('#chips');c.replaceChildren();
   ASK.forEach(([l,ph])=>{const b=el('button','chip',l);b.type='button';b.onclick=()=>{if(ph){$('#who').placeholder=ph;$('#who').focus()}else addWho(l)};c.append(b)});
@@ -139,19 +138,20 @@ function renderSlots(){
   const box=$('#slots');box.replaceChildren();
   slots.forEach((s,i)=>{
     const r=el('div','slot');
-    const a=el('div');a.append(el('label','','Time'));const ti=el('input');ti.type='time';ti.value=s.time;ti.onchange=()=>{if(ti.value){s.time=ti.value;renderBand();save()}};a.append(ti);
-    const b=el('div');b.append(el('label','','Length'));const se=el('select');[10,15,30,60].forEach(m=>{const o=el('option','',m+' min');o.value=m;if(m===s.dur)o.selected=true;se.append(o)});se.onchange=()=>{s.dur=+se.value;renderBand();save()};b.append(se);
+    const a=el('div');a.append(el('label','','Time'));const ti=el('input');ti.type='time';ti.value=s.time;ti.onchange=()=>{if(ti.value){s.time=ti.value;save()}};a.append(ti);
+    const b=el('div');b.append(el('label','','Length'));const se=el('select');[10,15,30,60].forEach(m=>{const o=el('option','',m+' min');o.value=m;if(m===s.dur)o.selected=true;se.append(o)});se.onchange=()=>{s.dur=+se.value;save()};b.append(se);
     const d=el('div');d.append(el('label','','Days'));const dd=el('div','days');
-    DAYS.forEach((l,k)=>{const x=el('button','day'+(s.days.includes(k)?' on':''),l);x.type='button';x.setAttribute('aria-label',CODES[k]);x.onclick=()=>{if(s.days.includes(k)){if(s.days.length===1)return;s.days=s.days.filter(v=>v!==k)}else s.days.push(k);x.classList.toggle('on');renderBand();save()};dd.append(x)});d.append(dd);
+    DAYS.forEach((l,k)=>{const x=el('button','day'+(s.days.includes(k)?' on':''),l);x.type='button';x.setAttribute('aria-label',CODES[k]);x.onclick=()=>{if(s.days.includes(k)){if(s.days.length===1)return;s.days=s.days.filter(v=>v!==k)}else s.days.push(k);x.classList.toggle('on');save()};dd.append(x)});d.append(dd);
     r.append(a,b,d);
     if(slots.length>1){const x=el('button','rm','×');x.type='button';x.setAttribute('aria-label','Remove this time');x.onclick=()=>{slots.splice(i,1);renderSlots();save()};r.append(x)}
-    box.append(r)});
-  renderBand()}
+    const rb=el('button','remind');rb.type='button';rb.append(el('span','bell','🔔'),el('span','','Set prayer'));
+    rb.onclick=()=>{if($('#who').value.trim())addWho($('#who').value);window.open(gcal(s),'_blank','noopener')};
+    r.append(rb);
+    box.append(r)})}
 
 function fmt(t){const [h,m]=t.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
 function p2(n){return String(n).padStart(2,'0')}
 function stamp(d){return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(d.getHours())+p2(d.getMinutes())+'00'}
-function dayText(s){const n=[...new Set(s.days)].sort();if(n.length===7)return'every day';return n.map(k=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][k]).join(', ')}
 function gcal(s){
   const [h,m]=s.time.split(':').map(Number),now=new Date();let start=null;
   for(let o=0;o<8&&!start;o++){const c=new Date(now.getFullYear(),now.getMonth(),now.getDate()+o,h,m,0);if(c>now&&s.days.includes(c.getDay()))start=c}
@@ -159,20 +159,11 @@ function gcal(s){
   const end=new Date(start.getTime()+s.dur*60000),n=[...new Set(s.days)];
   const rule=n.length===7?'RRULE:FREQ=DAILY':'RRULE:FREQ=WEEKLY;BYDAY='+n.sort().map(k=>CODES[k]).join(',');
   let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
-  const title='Watch & Pray: '+who.slice(0,3).join(', ')+(who.length>3?'…':'');
-  const details='Time to pray.\nPraying for: '+who.join(', ');
+  const title=who.length?'Watch & Pray: '+who.slice(0,3).join(', ')+(who.length>3?'…':''):'Watch & Pray: Time to pray';
+  const details='Time to pray.'+(who.length?'\nPraying for: '+who.join(', '):'');
   const q=new URLSearchParams({action:'TEMPLATE',text:title,details:details,dates:stamp(start)+'/'+stamp(end),recur:rule});
   if(tz)q.set('ctz',tz);
   return 'https://calendar.google.com/calendar/render?'+q.toString()}
-
-function renderBand(){
-  const r=$('#remind');r.replaceChildren();
-  if(!who.length){r.append(el('p','sum','Add who you will pray for above, and your reminders will appear here.'));return}
-  r.append(el('p','sum','Praying for: '+who.join(', ')+'. Tap Google Calendar to add each time, and your phone will remind you.'));
-  slots.slice().sort((a,b)=>a.time.localeCompare(b.time)).forEach(s=>{
-    const row=el('div','cal');const t=el('div');t.append(el('b','',fmt(s.time)+' · '+s.dur+' min'),el('small','',dayText(s)));
-    const a=el('a','btn','Add to Google Calendar ');a.href=gcal(s);a.target='_blank';a.rel='noopener';a.append(el('span','','→'));
-    row.append(t,a);r.append(row)})}
 
 $('#addWho').onclick=()=>addWho($('#who').value);
 $('#who').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addWho($('#who').value)}});
