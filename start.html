@@ -27,4 +27,157 @@ h2{font-size:clamp(1.7rem,5vw,2.4rem)}
 .step{padding:clamp(40px,7vh,64px) 0 8px}
 .field{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--ink);margin-top:26px}
 .field:focus-within{border-bottom-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
-.field input{flex:1;min-width:0;b
+.field input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:400 1.15rem Inter,sans-serif;padding:12px 0;outline:0}
+.field input::placeholder{color:var(--mute)}
+.add{border:0;background:transparent;color:var(--ink);font:500 .8rem Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:10px 0}
+.add:hover{color:var(--gold-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);font:400 .9rem Inter,sans-serif;padding:6px 14px;border-radius:999px;cursor:pointer}
+.chip:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;min-height:8px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#111;padding:6px 8px 6px 14px;border-radius:999px;font-weight:500;font-size:.95rem}
+.tag button{border:0;background:transparent;color:#111;font-size:1.1rem;line-height:1;cursor:pointer;padding:0 4px}
+.slot{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;border:1px solid var(--line);padding:16px;margin-top:14px}
+.slot label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:block}
+.slot input[type=time],.slot select{font:400 1.05rem Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:8px 10px;border-radius:2px}
+.days{display:flex;gap:6px}
+.day{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 .78rem Inter,sans-serif;cursor:pointer;padding:0}
+.day.on{background:var(--gold);border-color:var(--gold);color:#111}
+.rm{margin-left:auto;border:0;background:transparent;color:var(--mute);font-size:1.4rem;cursor:pointer;line-height:1}
+.rm:hover{color:var(--ink)}
+.addtime{margin-top:14px;border:1px dashed var(--ink);background:transparent;color:var(--ink);font:500 .8rem Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:13px 20px;cursor:pointer;width:100%}
+.addtime:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 30px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);text-decoration:none;font:500 .8rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.btn span{color:var(--gold)}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#111}
+.btn:hover span{color:#111}
+.band{background:var(--gold);color:#111;padding:clamp(48px,9vh,88px) 24px}
+.band .in{max-width:660px;margin:0 auto}
+.band h2{font-size:clamp(1.9rem,5vw,3rem);text-align:center}
+.band p{color:#2c2410}
+.band .sum{text-align:center;margin:14px 0 28px}
+.cal{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:1px solid rgba(17,17,17,.25);padding:16px 0}
+.cal b{font-weight:500}
+.cal small{display:block;color:#2c2410}
+.band .btn{background:#111;border-color:#111;color:#fff;padding:11px 20px;font-size:.72rem}
+.band .btn span{color:var(--gold)}
+.band .btn:hover{background:#fff;border-color:#fff;color:#111}
+.band .btn:hover span{color:#111}
+.feedgo{text-align:center;margin:34px 0 0}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:36px 24px 48px}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script src="/reminders.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html" aria-label="Watch and Pray home">
+    <svg class="mark" width="22" height="44" viewBox="0 0 22 44" fill="currentColor" role="img" aria-label="Watch and Pray mark">
+      <rect x="0" y="6" width="2" height="16"/><rect x="5" y="3" width="2" height="25"/><rect x="10" y="0" width="2" height="44"/><rect x="15" y="3" width="2" height="25"/><rect x="20" y="6" width="2" height="16"/>
+    </svg>
+  </a>
+</header>
+
+<main>
+  <hr class="rule">
+  <h1>Start your watch.</h1>
+  <p class="verse">“Likewise the Spirit also helpeth our infirmities: for we know not what we should pray for as we ought: but the Spirit itself maketh intercession for us with groanings which cannot be uttered.”<span class="ref">Romans 8:26</span></p>
+
+  <section class="step">
+    <h2>Who will you pray for?</h2>
+    <div class="field">
+      <input id="who" maxlength="60" placeholder="e.g. India" autocomplete="off">
+      <button class="add" id="addWho" type="button">Add</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="tags" id="tags" aria-live="polite"></div>
+  </section>
+
+  <section class="step">
+    <h2>When will you pray?</h2>
+    <div id="slots"></div>
+    <button class="addtime" id="addTime" type="button">+ Add another time</button>
+    <div class="chips" id="presets"></div>
+  </section>
+</main>
+
+<section class="band" id="reminders"><div class="in">
+  <h2>Never miss your watch.</h2>
+  <div id="remind"></div>
+  <p class="feedgo"><a class="btn" href="feed.html">Go to the feed <span>→</span></a></p>
+</div></section>
+<footer>© 2026 Watch &amp; Pray</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const DAYS=['S','M','T','W','T','F','S'],CODES=['SU','MO','TU','WE','TH','FR','SA'];
+const ASK=[['India'],['Kenya'],['A location…','e.g. Nairobi, Kibera, my street'],['A people group…','e.g. Fulani, Santhal, Kurds'],['My mom'],['My church'],['A friend…','Their first name']];
+const PRESETS=[['Dawn','05:30'],['Midday','12:30'],['Evening','21:00']];
+let who=[],slots=[],uid=0;
+
+function save(){try{localStorage.setItem('wp_plan',JSON.stringify({who,slots}))}catch(e){}if(window.WPR)WPR.arm()}
+function load(){try{const p=JSON.parse(localStorage.getItem('wp_plan')||'null');if(p&&Array.isArray(p.who)&&Array.isArray(p.slots)){who=p.who.slice(0,20).map(String);slots=p.slots.slice(0,12).map(s=>({id:++uid,time:/^\d\d:\d\d$/.test(s.time)?s.time:'06:00',dur:[10,15,30,60].includes(+s.dur)?+s.dur:15,days:Array.isArray(s.days)&&s.days.length?s.days.filter(d=>d>=0&&d<=6):[0,1,2,3,4,5,6]}))}}catch(e){}
+  if(!slots.length)slots=[{id:++uid,time:'06:00',dur:15,days:[0,1,2,3,4,5,6]}]}
+
+function addWho(v){v=(v||'').trim();if(!v||who.length>=20||who.some(x=>x.toLowerCase()===v.toLowerCase()))return;who.push(v);$('#who').value='';$('#who').placeholder='e.g. India';renderWho();save()}
+function renderWho(){
+  const t=$('#tags');t.replaceChildren();
+  who.forEach((w,i)=>{const g=el('span','tag');g.append(el('span','',w));const b=el('button','','×');b.type='button';b.setAttribute('aria-label','Remove '+w);b.onclick=()=>{who.splice(i,1);renderWho();renderBand();save()};g.append(b);t.append(g)});
+  renderBand()}
+function renderChips(){
+  const c=$('#chips');c.replaceChildren();
+  ASK.forEach(([l,ph])=>{const b=el('button','chip',l);b.type='button';b.onclick=()=>{if(ph){$('#who').placeholder=ph;$('#who').focus()}else addWho(l)};c.append(b)});
+  const p=$('#presets');p.replaceChildren();
+  PRESETS.forEach(([l,t])=>{const b=el('button','chip','+ '+l+' '+fmt(t));b.type='button';b.onclick=()=>addSlot(t);p.append(b)})}
+
+function addSlot(t){if(slots.length>=12)return;slots.push({id:++uid,time:t||'12:00',dur:15,days:[0,1,2,3,4,5,6]});renderSlots();save()}
+function renderSlots(){
+  const box=$('#slots');box.replaceChildren();
+  slots.forEach((s,i)=>{
+    const r=el('div','slot');
+    const a=el('div');a.append(el('label','','Time'));const ti=el('input');ti.type='time';ti.value=s.time;ti.onchange=()=>{if(ti.value){s.time=ti.value;renderBand();save()}};a.append(ti);
+    const b=el('div');b.append(el('label','','Length'));const se=el('select');[10,15,30,60].forEach(m=>{const o=el('option','',m+' min');o.value=m;if(m===s.dur)o.selected=true;se.append(o)});se.onchange=()=>{s.dur=+se.value;renderBand();save()};b.append(se);
+    const d=el('div');d.append(el('label','','Days'));const dd=el('div','days');
+    DAYS.forEach((l,k)=>{const x=el('button','day'+(s.days.includes(k)?' on':''),l);x.type='button';x.setAttribute('aria-label',CODES[k]);x.onclick=()=>{if(s.days.includes(k)){if(s.days.length===1)return;s.days=s.days.filter(v=>v!==k)}else s.days.push(k);x.classList.toggle('on');renderBand();save()};dd.append(x)});d.append(dd);
+    r.append(a,b,d);
+    if(slots.length>1){const x=el('button','rm','×');x.type='button';x.setAttribute('aria-label','Remove this time');x.onclick=()=>{slots.splice(i,1);renderSlots();save()};r.append(x)}
+    box.append(r)});
+  renderBand()}
+
+function fmt(t){const [h,m]=t.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+function p2(n){return String(n).padStart(2,'0')}
+function stamp(d){return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(d.getHours())+p2(d.getMinutes())+'00'}
+function dayText(s){const n=[...new Set(s.days)].sort();if(n.length===7)return'every day';return n.map(k=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][k]).join(', ')}
+function gcal(s){
+  const [h,m]=s.time.split(':').map(Number),now=new Date();let start=null;
+  for(let o=0;o<8&&!start;o++){const c=new Date(now.getFullYear(),now.getMonth(),now.getDate()+o,h,m,0);if(c>now&&s.days.includes(c.getDay()))start=c}
+  if(!start)start=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,h,m,0);
+  const end=new Date(start.getTime()+s.dur*60000),n=[...new Set(s.days)];
+  const rule=n.length===7?'RRULE:FREQ=DAILY':'RRULE:FREQ=WEEKLY;BYDAY='+n.sort().map(k=>CODES[k]).join(',');
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  const title='Watch & Pray: '+who.slice(0,3).join(', ')+(who.length>3?'…':'');
+  const details='Time to pray.\nPraying for: '+who.join(', ');
+  const q=new URLSearchParams({action:'TEMPLATE',text:title,details:details,dates:stamp(start)+'/'+stamp(end),recur:rule});
+  if(tz)q.set('ctz',tz);
+  return 'https://calendar.google.com/calendar/render?'+q.toString()}
+
+function renderBand(){
+  const r=$('#remind');r.replaceChildren();
+  if(!who.length){r.append(el('p','sum','Add who you will pray for above, and your reminders will appear here.'));return}
+  r.append(el('p','sum','Praying for: '+who.join(', ')+'. Tap Google Calendar to add each time, and your phone will remind you.'));
+  slots.slice().sort((a,b)=>a.time.localeCompare(b.time)).forEach(s=>{
+    const row=el('div','cal');const t=el('div');t.append(el('b','',fmt(s.time)+' · '+s.dur+' min'),el('small','',dayText(s)));
+    const a=el('a','btn','Add to Google Calendar ');a.href=gcal(s);a.target='_blank';a.rel='noopener';a.append(el('span','','→'));
+    row.append(t,a);r.append(row)})}
+
+$('#addWho').onclick=()=>addWho($('#who').value);
+$('#who').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addWho($('#who').value)}});
+$('#addTime').onclick=()=>addSlot();
+load();renderChips();renderWho();renderSlots();
+</script>
+</body>
+</html>
