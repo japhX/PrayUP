@@ -1,4 +1,4 @@
-/* PrayUp: shared reminder tools (calendar file + on-device notifications) */
+/* Pray Up: shared reminder tools (calendar file + on-device notifications) */
 (function () {
   var CODES = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
   var KEY = 'wp_notify';
@@ -13,7 +13,7 @@
   function fold(line) { var out = [], l = line; while (l.length > 73) { out.push(l.slice(0, 73)); l = ' ' + l.slice(73); } out.push(l); return out.join('\r\n'); }
   function uniqDays(slot) { return Array.from(new Set(slot.days)).sort(); }
   function rule(slot) { var d = uniqDays(slot); return d.length === 7 ? 'FREQ=DAILY' : 'FREQ=WEEKLY;BYDAY=' + d.map(function (k) { return CODES[k]; }).join(','); }
-  function title(who) { return 'Watch & Pray: ' + who.slice(0, 3).join(', ') + (who.length > 3 ? '…' : ''); }
+  function title(who) { return 'Pray Up: ' + who.slice(0, 3).join(', ') + (who.length > 3 ? '…' : ''); }
 
   // next time this slot happens after `from` (ms), or null
   function nextOccurrence(slot, from) {
@@ -29,9 +29,9 @@
   function ics(slot, who) {
     var start = nextOccurrence(slot) || new Date(), end = new Date(start.getTime() + (slot.dur || 15) * 60000);
     var lines = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PrayUp//Reminders//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pray Up//Reminders//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
       'BEGIN:VEVENT',
-      'UID:wp-' + slot.time.replace(':', '') + '-' + uniqDays(slot).join('') + '@PrayUp',
+      'UID:wp-' + slot.time.replace(':', '') + '-' + uniqDays(slot).join('') + '@prayup',
       'DTSTAMP:' + utcStamp(new Date()),
       'DTSTART:' + stamp(start), 'DTEND:' + stamp(end),
       'RRULE:' + rule(slot),
@@ -47,7 +47,7 @@
     var blob = new Blob([ics(slot, who)], { type: 'text/calendar;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'PrayUp-' + slot.time.replace(':', '') + '.ics';
+    a.download = 'pray-up-' + slot.time.replace(':', '') + '.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
