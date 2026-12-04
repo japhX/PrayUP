@@ -1,4 +1,4 @@
-/* Watch & Pray service worker: shows notifications and opens the feed when tapped.
+/* Pray Up service worker: shows notifications and opens the feed when tapped.
    (No offline caching yet, so deploys are never stale.) */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
