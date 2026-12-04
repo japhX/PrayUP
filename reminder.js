@@ -1,4 +1,4 @@
-/* Watch & Pray: shared reminder tools (calendar file + on-device notifications) */
+/* PrayUp: shared reminder tools (calendar file + on-device notifications) */
 (function () {
   var CODES = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
   var KEY = 'wp_notify';
@@ -29,9 +29,9 @@
   function ics(slot, who) {
     var start = nextOccurrence(slot) || new Date(), end = new Date(start.getTime() + (slot.dur || 15) * 60000);
     var lines = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Watch & Pray//Reminders//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PrayUp//Reminders//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
       'BEGIN:VEVENT',
-      'UID:wp-' + slot.time.replace(':', '') + '-' + uniqDays(slot).join('') + '@watchandpray',
+      'UID:wp-' + slot.time.replace(':', '') + '-' + uniqDays(slot).join('') + '@PrayUp',
       'DTSTAMP:' + utcStamp(new Date()),
       'DTSTART:' + stamp(start), 'DTEND:' + stamp(end),
       'RRULE:' + rule(slot),
@@ -47,7 +47,7 @@
     var blob = new Blob([ics(slot, who)], { type: 'text/calendar;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'watch-and-pray-' + slot.time.replace(':', '') + '.ics';
+    a.download = 'PrayUp-' + slot.time.replace(':', '') + '.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
