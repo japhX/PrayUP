@@ -1,6 +1,6 @@
 {
-  "name": "Watch & Pray",
-  "short_name": "Watch & Pray",
+  "name": "Pray Up",
+  "short_name": "Pray Up",
   "description": "Pray for revival with others all over the world.",
   "start_url": "/feed",
   "display": "standalone",
