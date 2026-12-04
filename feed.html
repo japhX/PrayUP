@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Feed –PrayUp</title>
+<title>Feed – Pray Up</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@ main{max-width:600px;margin:0 auto}
 .hand.on{background:var(--gold);border-color:var(--gold);color:#111}
 .hand .e{font-size:1.15rem;line-height:1}
 .empty{text-align:center;color:var(--mute);padding:56px 20px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;font-style:italic}
-.plus{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font:300 2rem/1 "Cormorant Garamond",Georgia,serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.plus{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font:300 2rem/1 "Cormorant Garamond",Georgia,serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 footer{text-align:center;color:var(--mute);font-size:.78rem;padding:28px 24px 110px}
 #pray{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 28px calc(32px + env(safe-area-inset-bottom,0px))}
 #pray.show{display:flex}
@@ -50,6 +50,11 @@ footer{text-align:center;color:var(--mute);font-size:.78rem;padding:28px 24px 11
 #fin{margin-top:48px;display:inline-flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font:500 .8rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:15px 30px;cursor:pointer}
 #fin span{color:var(--gold)}
 #fin:hover{background:var(--gold);border-color:var(--gold);color:#111}#fin:hover span{color:#111}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{flex:1;text-align:center;padding:12px 4px 10px;text-decoration:none;color:var(--mute);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}
+.tabbar a b{display:block;font-size:1.2rem;line-height:1.2;margin-bottom:2px;font-weight:400}
+.tabbar a.on{color:var(--ink)}.tabbar a.on b{color:var(--gold-ink)}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#111111">
@@ -59,8 +64,8 @@ footer{text-align:center;color:var(--mute);font-size:.78rem;padding:28px 24px 11
 </head>
 <body>
 <header>
-  <a href="index.html" aria-label="Watch and Pray home">
-    <svg class="mark" width="22" height="44" viewBox="0 0 22 44" fill="currentColor" role="img" aria-label="Watch and Pray mark">
+  <a href="/" aria-label="Pray Up home">
+    <svg class="mark" width="22" height="44" viewBox="0 0 22 44" fill="currentColor" role="img" aria-label="Pray Up mark">
       <rect x="0" y="6" width="2" height="16"/><rect x="5" y="3" width="2" height="25"/><rect x="10" y="0" width="2" height="44"/><rect x="15" y="3" width="2" height="25"/><rect x="20" y="6" width="2" height="16"/>
     </svg>
   </a>
@@ -72,7 +77,7 @@ footer{text-align:center;color:var(--mute);font-size:.78rem;padding:28px 24px 11
   <div id="feed"></div>
 </main>
 <footer>Sample posts for design preview.</footer>
-<a class="plus" href="connect.html" aria-label="Post a request or testimony">+</a>
+<a class="plus" href="/connect" aria-label="Post a request or testimony">+</a>
 
 <div id="pray" role="dialog" aria-label="Prayer">
   <hr class="rule">
@@ -81,10 +86,16 @@ footer{text-align:center;color:var(--mute);font-size:.78rem;padding:28px 24px 11
   <button id="fin" type="button">Finish prayer <span>→</span></button>
 </div>
 
+<nav class="tabbar" aria-label="Main">
+  <a href="/"><b>&#9650;</b>Home</a>
+  <a href="/start"><b>&#9719;</b>Schedule</a>
+  <a href="/feed" class="on"><b>&#128591;</b>Feed</a>
+  <a href="/#c5"><b>&#9825;</b>Give</a>
+</nav>
 <script>
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const START='start.html';
+const START='/start';
 const M=60000,H=60*M,D=24*H,now=Date.now();
 const POSTS=[
  {id:1,type:'request',name:'Grace',place:'Nairobi, Kenya',ago:12*M,about:'My mother',msg:'She has never stepped into a church. Please pray that God softens her heart this month.',n:14},
