@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Connect through prayer – Watch &amp; Pray</title>
+<title>Connect through prayer – Pray Up</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -58,6 +58,11 @@ main{max-width:660px;margin:0 auto;padding:36px 24px 20px}
 .acts button.on{background:var(--gold);border-color:var(--gold);color:#111}
 .empty{text-align:center;color:var(--mute);padding:48px 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;font-style:italic}
 footer{text-align:center;color:var(--mute);font-size:.8rem;padding:28px 24px 48px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{flex:1;text-align:center;padding:12px 4px 10px;text-decoration:none;color:var(--mute);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}
+.tabbar a b{display:block;font-size:1.2rem;line-height:1.2;margin-bottom:2px;font-weight:400}
+.tabbar a.on{color:var(--ink)}.tabbar a.on b{color:var(--gold-ink)}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#111111">
@@ -67,8 +72,8 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:28px 24px 48p
 </head>
 <body>
 <header>
-  <a href="index.html" aria-label="Watch and Pray home">
-    <svg class="mark" width="22" height="44" viewBox="0 0 22 44" fill="currentColor" role="img" aria-label="Watch and Pray mark">
+  <a href="/" aria-label="Pray Up home">
+    <svg class="mark" width="22" height="44" viewBox="0 0 22 44" fill="currentColor" role="img" aria-label="Pray Up mark">
       <rect x="0" y="6" width="2" height="16"/><rect x="5" y="3" width="2" height="25"/><rect x="10" y="0" width="2" height="44"/><rect x="15" y="3" width="2" height="25"/><rect x="20" y="6" width="2" height="16"/>
     </svg>
   </a>
@@ -102,8 +107,14 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:28px 24px 48p
   <div class="tabs" id="tabs"></div>
   <div id="feed"></div>
 </main>
-<footer>© 2026 Watch &amp; Pray</footer>
+<footer>© 2026 Pray Up</footer>
 
+<nav class="tabbar" aria-label="Main">
+  <a href="/"><b>&#9650;</b>Home</a>
+  <a href="/start"><b>&#9719;</b>Schedule</a>
+  <a href="/feed" class="on"><b>&#128591;</b>Feed</a>
+  <a href="/#c5"><b>&#9825;</b>Give</a>
+</nav>
 <script>
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
