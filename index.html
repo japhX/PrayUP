@@ -59,4 +59,32 @@ mark{background:none;color:var(--gold-ink);font-weight:500}
 .prayer h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(1.9rem,7vw,2.8rem);line-height:1.1;margin:0}
 .prayer .msg{margin:18px 0 0;color:var(--mute);max-width:30em;font-size:1.05rem}
 .pray{position:absolute;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
-.pray button{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);background:var(
+.pray button{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:500 .95rem Inter,sans-serif;padding:12px 26px;border-radius:999px;cursor:pointer}
+.pray button .e{font-size:1.35rem;line-height:1}
+.pray button.on{background:var(--gold);border-color:var(--gold);color:#111}
+#prayScreen{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 28px}
+#prayScreen.show{display:flex}
+#prayScreen .rule{margin-bottom:30px}
+#pv{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.6rem,5.4vw,2.6rem);line-height:1.35;max-width:22em;margin:0}
+#pr{margin-top:22px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+#pf{margin-top:46px;display:inline-flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font:500 .78rem Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:15px 30px;cursor:pointer}
+#pf span{color:var(--gold)}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script src="/reminders.js"></script>
+</head>
+<body>
+<div class="bar">
+  <svg class="mark" width="17" height="34" viewBox="0 0 22 44" fill="currentColor" role="img" aria-label="Pray Up mark"><rect x="0" y="6" width="2" height="16"/><rect x="5" y="3" width="2" height="25"/><rect x="10" y="0" width="2" height="44"/><rect x="15" y="3" width="2" height="25"/><rect x="20" y="6" width="2" height="16"/></svg>
+  <div class="word">Pray Up</div>
+  <a class="dots" href="#more" aria-label="More"><i></i><i></i><i></i></a>
+</div>
+
+<main class="feed" id="feed">
+  <section class="card" id="c1" data-tab="0"><div class="inner">
+    <hr class="rule">
+    <h1>Pray for Revival with others all over the world.</h1>
+    <p class="verse">&ldquo;I will take my stand at my watchpost and station myself on the tower, and look out to see what he will say to me, what I will answer concerning my complaint.&rdquo;<span class="ref">Habakkuk 2:1</span></p>
