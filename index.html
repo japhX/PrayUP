@@ -11,15 +11,18 @@
 :root{--bg:#fff;--ink:#111;--mute:#5d5a54;--line:#e4e1da;--gold:#e9b824;--gold-ink:#8a6508;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0c0c0c;--ink:#f4f2ec;--mute:#a9a59b;--line:#2b2a27;--gold:#f2c230;--gold-ink:#f2c230;color-scheme:dark}}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-.bar{position:fixed;top:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;pointer-events:none}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+html{scroll-snap-type:y mandatory}
+.bar{position:fixed;top:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 10px;pointer-events:none}
 .bar>*{pointer-events:auto}
 .mark{height:34px;width:17px;display:block;color:var(--ink);shape-rendering:crispEdges}
 .word{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;text-transform:uppercase;letter-spacing:.3em;font-size:1.2rem;padding-left:.3em}
 .dots{justify-self:end;display:flex;gap:4px;padding:12px 4px;text-decoration:none}
+.brand{display:flex;flex-direction:column;align-items:center;gap:7px}
+.globe{width:40px;height:40px;display:block;color:var(--ink)}
 .dots i{width:5px;height:5px;border-radius:50%;background:var(--ink);display:block}
-.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
-.card{min-height:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(76px + env(safe-area-inset-top,0px)) 28px calc(84px + env(safe-area-inset-bottom,0px));position:relative}
+.feed{display:block}
+.card{min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(110px + env(safe-area-inset-top,0px)) 28px calc(90px + env(safe-area-inset-bottom,0px));position:relative}
 .card.gold{background:var(--gold);color:#111}
 .inner{max-width:560px;width:100%}
 .rule{width:56px;height:2px;background:var(--gold);border:0;margin:0 auto 26px}
@@ -49,8 +52,8 @@ mark{background:none;color:var(--gold-ink);font-weight:500}
 .tabbar a b{display:block;font-size:1.2rem;line-height:1.2;margin-bottom:2px;font-weight:400}
 .tabbar a.on{color:var(--ink)}
 .tabbar a.on b{color:var(--gold-ink)}
-@media (prefers-reduced-motion:reduce){.hint{animation:none}.feed{scroll-behavior:auto}}
-.prayer{padding-top:calc(76px + env(safe-area-inset-top,0px));padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
+.prayer{padding-top:calc(110px + env(safe-area-inset-top,0px));padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .prayer .inner{display:flex;flex-direction:column;align-items:center}
 .who{font-size:.95rem;color:var(--mute);margin:0 0 18px}
 .who b{display:block;color:var(--ink);font-weight:500;font-size:1.05rem}
@@ -79,7 +82,7 @@ mark{background:none;color:var(--gold-ink);font-weight:500}
 <body>
 <div class="bar">
   <svg class="mark" width="17" height="34" viewBox="0 0 22 44" fill="currentColor" role="img" aria-label="Pray Up mark"><rect x="0" y="6" width="2" height="16"/><rect x="5" y="3" width="2" height="25"/><rect x="10" y="0" width="2" height="44"/><rect x="15" y="3" width="2" height="25"/><rect x="20" y="6" width="2" height="16"/></svg>
-  <div class="word">Pray Up</div>
+  <div class="brand"><div class="word">Pray Up</div><svg class="globe" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="47.4" cy="12.5" r="2.3"/><circle cx="53.6" cy="12.5" r="2.3"/><circle cx="59.8" cy="12.5" r="2.3"/><circle cx="66.0" cy="12.5" r="2.3"/><circle cx="72.2" cy="12.5" r="2.3"/><circle cx="44.3" cy="17.8" r="2.3"/><circle cx="50.5" cy="17.8" r="2.3"/><circle cx="56.7" cy="17.8" r="2.3"/><circle cx="62.9" cy="17.8" r="2.3"/><circle cx="69.1" cy="17.8" r="2.3"/><circle cx="75.3" cy="17.8" r="2.3"/><circle cx="35.0" cy="23.2" r="2.3"/><circle cx="41.2" cy="23.2" r="2.3"/><circle cx="47.4" cy="23.2" r="2.3"/><circle cx="53.6" cy="23.2" r="2.3"/><circle cx="59.8" cy="23.2" r="2.3"/><circle cx="66.0" cy="23.2" r="2.3"/><circle cx="72.2" cy="23.2" r="2.3"/><circle cx="78.4" cy="23.2" r="2.3"/><circle cx="84.6" cy="23.2" r="2.3"/><circle cx="44.3" cy="28.6" r="2.3"/><circle cx="69.1" cy="28.6" r="2.3"/><circle cx="75.3" cy="28.6" r="2.3"/><circle cx="81.5" cy="28.6" r="2.3"/><circle cx="87.7" cy="28.6" r="2.3"/><circle cx="28.8" cy="33.9" r="2.3"/><circle cx="35.0" cy="33.9" r="2.3"/><circle cx="41.2" cy="33.9" r="2.3"/><circle cx="72.2" cy="33.9" r="2.3"/><circle cx="78.4" cy="33.9" r="2.3"/><circle cx="84.6" cy="33.9" r="2.3"/><circle cx="25.7" cy="39.3" r="2.3"/><circle cx="31.9" cy="39.3" r="2.3"/><circle cx="38.1" cy="39.3" r="2.3"/><circle cx="44.3" cy="39.3" r="2.3"/><circle cx="50.5" cy="39.3" r="2.3"/><circle cx="56.7" cy="39.3" r="2.3"/><circle cx="62.9" cy="39.3" r="2.3"/><circle cx="69.1" cy="39.3" r="2.3"/><circle cx="81.5" cy="39.3" r="2.3"/><circle cx="22.6" cy="44.7" r="2.3"/><circle cx="28.8" cy="44.7" r="2.3"/><circle cx="35.0" cy="44.7" r="2.3"/><circle cx="41.2" cy="44.7" r="2.3"/><circle cx="47.4" cy="44.7" r="2.3"/><circle cx="53.6" cy="44.7" r="2.3"/><circle cx="59.8" cy="44.7" r="2.3"/><circle cx="66.0" cy="44.7" r="2.3"/><circle cx="84.6" cy="44.7" r="2.3"/><circle cx="25.7" cy="50.1" r="2.3"/><circle cx="31.9" cy="50.1" r="2.3"/><circle cx="38.1" cy="50.1" r="2.3"/><circle cx="44.3" cy="50.1" r="2.3"/><circle cx="50.5" cy="50.1" r="2.3"/><circle cx="56.7" cy="50.1" r="2.3"/><circle cx="62.9" cy="50.1" r="2.3"/><circle cx="35.0" cy="55.4" r="2.3"/><circle cx="41.2" cy="55.4" r="2.3"/><circle cx="47.4" cy="55.4" r="2.3"/><circle cx="53.6" cy="55.4" r="2.3"/><circle cx="59.8" cy="55.4" r="2.3"/><circle cx="38.1" cy="60.8" r="2.3"/><circle cx="44.3" cy="60.8" r="2.3"/><circle cx="50.5" cy="60.8" r="2.3"/><circle cx="56.7" cy="60.8" r="2.3"/><circle cx="41.2" cy="66.2" r="2.3"/><circle cx="47.4" cy="66.2" r="2.3"/><circle cx="53.6" cy="66.2" r="2.3"/><circle cx="59.8" cy="66.2" r="2.3"/><circle cx="38.1" cy="71.5" r="2.3"/><circle cx="44.3" cy="71.5" r="2.3"/><circle cx="50.5" cy="71.5" r="2.3"/><circle cx="56.7" cy="71.5" r="2.3"/><circle cx="62.9" cy="71.5" r="2.3"/><circle cx="41.2" cy="76.9" r="2.3"/><circle cx="47.4" cy="76.9" r="2.3"/><circle cx="53.6" cy="76.9" r="2.3"/><circle cx="44.3" cy="82.3" r="2.3"/></g><circle cx="57.0" cy="60.5" r="4.2" fill="var(--gold)" stroke="var(--bg)" stroke-width="1.2"/></svg></div>
   <a class="dots" href="#more" aria-label="More"><i></i><i></i><i></i></a>
 </div>
 
@@ -88,3 +91,107 @@ mark{background:none;color:var(--gold-ink);font-weight:500}
     <hr class="rule">
     <h1>Pray for Revival with others all over the world.</h1>
     <p class="verse">&ldquo;I will take my stand at my watchpost and station myself on the tower, and look out to see what he will say to me, what I will answer concerning my complaint.&rdquo;<span class="ref">Habakkuk 2:1</span></p>
+    <a class="btn" href="/start">Start prayer <span>&rarr;</span></a>
+  </div><div class="hint">Scroll</div></section>
+
+  <section class="card gold" id="c2" data-tab="0"><div class="inner">
+    <span class="label">Revival</span>
+    <h2>What is Revival?</h2>
+    <p class="t">Revival is not a programme or a campaign we can organise. It is God visiting His people, an outpouring of the Holy Spirit that wakes a sleeping church, brings deep conviction of sin, and draws many to Christ. We cannot produce it, but we are called to seek it: humbled, expectant, and praying until He comes.</p>
+    <a class="link" href="https://www.youtube.com/playlist?list=PLvVtziP2bL62GwDm5IToKx3c62rALL_8_" target="_blank" rel="noopener">Listen to MLJ as he explains further &rarr;</a>
+  </div></section>
+
+  <section class="card" id="c3" data-tab="1"><div class="inner">
+    <span class="label">Schedule</span>
+    <h2>Schedule your prayer.</h2>
+    <p class="t">Choose who you will pray for and when. Pray Up reminds you, every day.</p>
+    <div class="mini">
+      <div class="pill"><b>India &middot; My mom &middot; Nairobi</b><small>Who you pray for</small></div>
+      <div class="pill"><b>5:30 am &middot; 12:30 pm &middot; 9:00 pm</b><small>When you pray</small></div>
+    </div>
+    <a class="btn" href="/start">Set my times <span>&rarr;</span></a>
+  </div></section>
+
+  <section class="card gold" id="c4" data-tab="2"><div class="inner">
+    <span class="label">Connect</span>
+    <h2>Connect through prayer.</h2>
+    <p class="t">Post <mark style="color:#111;text-decoration:underline">&amp;</mark> pray for salvation. Share a request or a testimony for someone <strong>you long to see saved</strong>, and pray alongside others wherever they are in the world.</p>
+    <a class="btn" href="/feed">Open the feed <span>&rarr;</span></a>
+    <a class="link" href="/connect" style="display:block;width:max-content;margin-left:auto;margin-right:auto">Post a request or testimony</a>
+  </div></section>
+
+  <section class="card" id="c5" data-tab="3"><div class="inner">
+    <span class="label">Give</span>
+    <h2>Help keep the watch.</h2>
+    <p class="t">Your donation helps us make this site work better and continue working.</p>
+    <a class="btn" href="#donate-now">Donate <span>&rarr;</span></a>
+  </div></section>
+  <div id="posts" style="display:contents"></div>
+</main>
+
+<div id="prayScreen" role="dialog" aria-label="Prayer">
+  <hr class="rule"><p id="pv"></p><div id="pr"></div>
+  <button id="pf" type="button">Finish prayer <span>&rarr;</span></button>
+</div>
+
+<nav class="tabbar" aria-label="Main">
+  <a href="#c1" class="on" data-i="0"><b>&#9650;</b>Home</a>
+  <a href="/start" data-i="1"><b>&#9719;</b>Schedule</a>
+  <a href="/feed" data-i="2"><b>&#128591;</b>Feed</a>
+  <a href="#c5" data-i="3"><b>&#9825;</b>Give</a>
+</nav>
+<script>
+(function(){
+  var M=60000,H=60*M,D=24*H;
+  var POSTS=[
+   {id:1,type:'request',name:'Grace',place:'Nairobi, Kenya',ago:12*M,about:'My mother',msg:'She has never stepped into a church. Please pray that God softens her heart this month.',n:14},
+   {id:2,type:'testimony',name:'Daniel',place:'Kampala, Uganda',ago:1*H,about:'My brother',msg:'After eight years of prayer, my brother gave his life to Christ on Sunday. He was baptised this morning.',n:63},
+   {id:3,type:'request',name:'Priya',place:'Mumbai, India',ago:2*H,about:'My colleagues',msg:'Pray that I would have courage to share the gospel at work, and that hearts would be open.',n:9},
+   {id:4,type:'answered',name:'Samuel',place:'Lagos, Nigeria',ago:5*H,about:'My neighbour Tunde',msg:'Update: Tunde came to our fellowship last night and asked how to follow Jesus.',n:41},
+   {id:5,type:'request',name:'Ana',place:'Manila, Philippines',ago:7*H,about:'My father',msg:'He is unwell and far from God. Please pray for his salvation and for peace in our home.',n:22},
+   {id:6,type:'testimony',name:'Mercy',place:'Mombasa, Kenya',ago:1*D,about:'Our street',msg:'Twelve of us prayed on our street every morning for a year. This week three families came to church.',n:87},
+   {id:7,type:'request',name:'Joseph',place:'Nairobi, Kenya',ago:1*D+3*H,about:'The Borana people',msg:'Pray that the Borana would hear the gospel in their own language and that workers would be sent.',n:31},
+   {id:8,type:'request',name:'Hannah',place:'Nairobi, Kenya',ago:2*D,about:'My roommate',msg:'She says she does not believe in God, but she has started asking questions. Pray for wisdom for me.',n:3}
+  ];
+  var V_REQ=[['Pray ye therefore the Lord of the harvest, that he will send forth labourers into his harvest.','Matthew 9:38'],['Who will have all men to be saved, and to come unto the knowledge of the truth.','1 Timothy 2:4'],['Brethren, my heart\u2019s desire and prayer to God for Israel is, that they might be saved.','Romans 10:1'],['For the Son of man is come to seek and to save that which was lost.','Luke 19:10']];
+  var V_TES=[['The LORD hath done great things for us; whereof we are glad.','Psalm 126:3'],['Likewise, I say unto you, there is joy in the presence of the angels of God over one sinner that repenteth.','Luke 15:10']];
+  var prayed={},cur=null;
+  function ago(ms){var m=Math.floor(ms/M);if(m<1)return'now';if(m<60)return m+'m ago';var h=Math.floor(m/60);if(h<24)return h+'h ago';return Math.floor(h/24)+'d ago'}
+  function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function build(){
+    var box=document.getElementById('posts');box.replaceChildren();
+    POSTS.forEach(function(p){
+      var sec=mk('section','card prayer'),inner=mk('div','inner'),who=mk('p','who');
+      sec.dataset.tab=2;
+      var b=mk('b','',p.name);who.append(b,document.createTextNode(p.place+' \u00b7 '+ago(p.ago)));
+      inner.append(who,mk('span','tag'+(p.type!=='request'?' g':''),p.type==='request'?'Pray for salvation':p.type==='answered'?'Answered':'Testimony'),mk('h3','',p.about),mk('p','msg',p.msg));
+      var row=mk('div','pray'),btn=mk('button',prayed[p.id]?'on':'');btn.type='button';btn.dataset.id=p.id;btn.setAttribute('aria-label','Pray for '+p.about);
+      btn.append(mk('span','e','\ud83d\ude4f'),mk('span','',String(p.n+(prayed[p.id]?1:0))));
+      btn.onclick=function(){open(p)};row.append(btn);sec.append(inner,row);box.append(sec);
+      if(io)io.observe(sec)});
+  }
+  function open(p){
+    cur=p;var set=p.type==='request'?V_REQ:V_TES,v=set[p.id%set.length];
+    document.getElementById('pv').textContent='\u201c'+v[0]+'\u201d';document.getElementById('pr').textContent=v[1];
+    document.getElementById('prayScreen').classList.add('show');document.body.style.overflow='hidden'}
+  function close(){
+    var p=cur;cur=null;
+    if(p&&!prayed[p.id]){prayed[p.id]=true;var b=document.querySelector('.pray button[data-id="'+p.id+'"]');if(b){b.classList.add('on');b.lastChild.textContent=String(p.n+1)}}
+    document.getElementById('prayScreen').classList.remove('show');document.body.style.overflow=''}
+  document.getElementById('pf').onclick=close;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)close()});
+  var io=null;
+  var feed=document.getElementById('feed'),tabs=document.querySelectorAll('.tabbar a');
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  function mark(i){tabs.forEach(function(t){t.classList.toggle('on',+t.dataset.i===i)})}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(+e.target.dataset.tab)})},{threshold:.6});
+    cards.forEach(function(c){io.observe(c)});
+  }
+  build();
+  document.querySelector('a[href="#c1"]').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
+  document.querySelector('a[href="#c5"]').addEventListener('click',function(e){e.preventDefault();document.getElementById('c5').scrollIntoView({behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>
