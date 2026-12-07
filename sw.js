@@ -2,6 +2,7 @@
    (No offline caching yet, so deploys are never stale.) */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
+self.addEventListener('fetch', function () { /* network as usual; lets browsers offer Install */ });
 
 // Ready for server push later: the backend sends {title, body, url}
 self.addEventListener('push', function (e) {
