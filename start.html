@@ -52,6 +52,13 @@ h2{font-size:clamp(1.7rem,5vw,2.4rem)}
 .btn span{color:var(--gold)}
 .btn:hover{background:var(--gold);border-color:var(--gold);color:#111}
 .btn:hover span{color:#111}
+.setrow{margin-top:22px;text-align:center}
+.setbtn{width:100%;justify-content:center}
+.setrow .hint{margin:10px 0 0}
+.home{margin-top:14px;text-align:center}
+.homebtn{border:0;background:transparent;color:var(--ink);font:500 .78rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding:4px 0;cursor:pointer}
+.homebtn:hover{color:var(--gold-ink)}
+.homehelp{margin:12px auto 0;max-width:30em;color:var(--mute);font-size:.9rem}
 .go{text-align:center;padding:36px 0 64px}
 .hint{color:var(--gold-ink);font-size:.9rem;min-height:1.6em;margin:0 0 10px}
 .band{background:var(--gold);color:#111;padding:clamp(48px,9vh,88px) 24px}
@@ -114,6 +121,14 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     <div id="slots"></div>
     <button class="addtime" id="addTime" type="button">+ Add another time</button>
     <div class="chips" id="presets"></div>
+    <div class="setrow">
+      <button class="btn setbtn" id="setTime" type="button">Set time <span>→</span></button>
+      <p class="hint" id="setHint" aria-live="polite"></p>
+    </div>
+    <div class="home" id="homeBox">
+      <button class="homebtn" id="homeBtn" type="button">Add Pray Up to your home screen</button>
+      <p class="homehelp" id="homeHelp" hidden></p>
+    </div>
   </section>
 
   <section class="step">
@@ -144,7 +159,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 <nav class="tabbar" aria-label="Main">
   <a href="/"><b>&#9650;</b>Home</a>
   <a href="/start" class="on"><b>&#9719;</b>Schedule</a>
-  <a href="/feed"><b>&#128591;</b>Feed</a>
+  <a href="/feed" class=""><b>&#128591;</b>Feed</a>
   <a href="/#c5"><b>&#9825;</b>Give</a>
 </nav>
 <script>
@@ -182,7 +197,7 @@ function renderSlots(){
     r.append(a,b,d);
     if(slots.length>1){const x=el('button','rm','×');x.type='button';x.setAttribute('aria-label','Remove this time');x.onclick=()=>{slots.splice(i,1);renderSlots();save()};r.append(x)}
     box.append(r)});
-  renderBand()}
+  renderBand();setTimeLabel()}
 
 function fmt(t){const [h,m]=t.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
 function p2(n){return String(n).padStart(2,'0')}
@@ -224,6 +239,24 @@ $('#go').onclick=()=>{
   if(!who.length){$('#hint').textContent='Add at least one person or place first.';$('#who').focus();window.scrollTo({top:0,behavior:'smooth'});return}
   if(!nm||pw.length<6){$('#hint').textContent=!nm?'Please enter your name.':'Your password needs at least 6 characters.';(!nm?$('#nm'):$('#pw')).focus();return}
   $('#hint').textContent='';member=nm;$('#pw').value='';renderBand();$('#reminders').hidden=false;$('#reminders').scrollIntoView({behavior:'smooth'})};
+let setIdx=0,deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+window.addEventListener('appinstalled',()=>{$('#homeBox').hidden=true});
+function setTimeLabel(){const b=$('#setTime');b.replaceChildren();b.append(document.createTextNode(slots.length>1?'Set time '+(setIdx%slots.length+1)+' of '+slots.length+' ':'Set time '),el('span','','→'))}
+$('#setTime').onclick=()=>{
+  if($('#who').value.trim())addWho($('#who').value);
+  if(!who.length){$('#setHint').textContent='Add who you will pray for first.';$('#who').focus();window.scrollTo({top:0,behavior:'smooth'});return}
+  const ord=slots.slice().sort((a,b)=>a.time.localeCompare(b.time)),s=ord[setIdx%ord.length];
+  window.open(gcal(s),'_blank','noopener');
+  setIdx++;setTimeLabel();
+  $('#setHint').textContent=ord.length>1?'Opened '+fmt(s.time)+' in Google Calendar. Tap again to add your next time.':'Opened in Google Calendar. Save the event there.'};
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#homeBox').hidden=true;
+$('#homeBtn').onclick=async()=>{
+  const h=$('#homeHelp');
+  if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;return}
+  const ua=navigator.userAgent||'';
+  h.textContent=/iPhone|iPad|iPod/i.test(ua)?'On iPhone: tap the Share button in Safari, then choose “Add to Home Screen”.':/Android/i.test(ua)?'On Android: tap the ⋮ menu in Chrome, then choose “Add to Home screen” or “Install app”.':'On a computer: look for the install icon in the address bar, or open the browser menu and choose “Install Pray Up”.';
+  h.hidden=false};
 load();renderChips();renderWho();renderSlots();
 </script>
 </body>
